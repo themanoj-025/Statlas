@@ -14,19 +14,18 @@ on:
       - requirements.lock
       - .github/workflows/lockfile-drift.yml
       - .github/scripts/check_lockfile.py
+  # No path filter: the branch ruleset makes this check required, and a
+  # required context that never reports leaves every PR unmergeable. It is a
+  # fast, offline constraint check, so running it on every PR is cheap.
   pull_request:
-    paths:
-      - requirements.txt
-      - requirements.lock
-      - .github/workflows/lockfile-drift.yml
-      - .github/scripts/check_lockfile.py
 
 permissions:
   contents: read
 
 jobs:
   check:
-    name: lock satisfies requirements.txt
+    # Must match the branch ruleset's required context exactly.
+    name: Lockfile Drift
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

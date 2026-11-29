@@ -15,6 +15,9 @@ on:
 
 jobs:
   lint-readme:
+    # The branch ruleset requires this context as "README Lint", so the job
+    # needs an explicit name; otherwise it reports under its job id.
+    name: README Lint
     timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
