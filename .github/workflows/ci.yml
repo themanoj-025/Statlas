@@ -79,7 +79,7 @@ jobs:
       # C5 closeout — secret scanning on every push/PR; a found secret blocks
       # merge (gitleaks exit code 1 on any finding).
       - name: gitleaks secret scan
-        uses: gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c638dc # v2
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -98,9 +98,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install mypy==2.3.1
-      - name: Type check with mypy (advisory)
+      - name: Type check with mypy
         run: mypy app/ --ignore-missing-imports --no-error-summary
-        continue-on-error: true
 
   bandit:
     name: Bandit security scan
