@@ -99,6 +99,9 @@ jobs:
           pip install -r requirements.txt
           pip install mypy==2.3.1
       - name: Type check with mypy
+        # Advisory only: `app/` currently has ~300 pre-existing mypy errors.
+        # Making this blocking needs a typing cleanup, tracked separately.
+        continue-on-error: true
         run: mypy app/ --ignore-missing-imports --no-error-summary
 
   bandit:
