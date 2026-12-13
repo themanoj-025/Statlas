@@ -25,7 +25,7 @@ COPY --from=builder /install /usr/local
 
 # Non-root runtime user. data/ is writable by it because the `seed` compose
 # service runs scripts/seed_dev_db.py (writes data/coverage_matrix.json).
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
