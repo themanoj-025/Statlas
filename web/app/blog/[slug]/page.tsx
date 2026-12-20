@@ -152,13 +152,23 @@ const POSTS: Record<string, { title: string; date: string; author: string; readT
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+function stripHtmlTags(input: string): string {
+  let prev = input;
+  let next = prev.replace(/<[^>]*>/g, "");
+  while (next !== prev) {
+    prev = next;
+    next = prev.replace(/<[^>]*>/g, "");
+  }
+  return next.replace(/[<>]/g, "");
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = POSTS[slug];
   if (!post) return { title: "Article not found" };
   return {
     title: post.title,
-    description: post.content.replace(/<[^>]+>/g, "").slice(0, 160),
+    description: stripHtmlTags(post.content).slice(0, 160),
     openGraph: { title: post.title, type: "article", publishedTime: post.date },
   };
 }

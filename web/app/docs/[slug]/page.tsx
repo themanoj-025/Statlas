@@ -201,13 +201,23 @@ const DOCS: Record<string, { title: string; category: string; content: string }>
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+function stripHtmlTags(input: string): string {
+  let prev = input;
+  let next = prev.replace(/<[^>]*>/g, "");
+  while (next !== prev) {
+    prev = next;
+    next = prev.replace(/<[^>]*>/g, "");
+  }
+  return next.replace(/[<>]/g, "");
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const doc = DOCS[slug];
   if (!doc) return { title: "Document not found" };
   return {
     title: doc.title,
-    description: doc.content.replace(/<[^>]+>/g, "").slice(0, 160),
+    description: stripHtmlTags(doc.content).slice(0, 160),
   };
 }
 
