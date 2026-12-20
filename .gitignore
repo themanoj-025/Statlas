@@ -210,3 +210,6 @@ secrets.json
 
 # Local tool caches
 .pyre/
+
+# Security: additional credential, key & token exclusions
+token.json
