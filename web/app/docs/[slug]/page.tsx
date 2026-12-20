@@ -202,13 +202,19 @@ const DOCS: Record<string, { title: string; category: string; content: string }>
 type PageProps = { params: Promise<{ slug: string }> };
 
 function stripHtmlTags(input: string): string {
-  let prev = input;
-  let next = prev.replace(/<[^>]*>/g, "");
-  while (next !== prev) {
-    prev = next;
-    next = prev.replace(/<[^>]*>/g, "");
+  let out = "";
+  let inTag = false;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === "<") {
+      inTag = true;
+    } else if (ch === ">") {
+      inTag = false;
+    } else if (!inTag) {
+      out += ch;
+    }
   }
-  return next.replace(/[<>]/g, "");
+  return out;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
