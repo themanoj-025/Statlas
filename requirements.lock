@@ -34,8 +34,6 @@ click==8.5.1
     # via uvicorn
 cloudpickle==3.1.3
     # via joblib
-colorama==0.4.6
-    # via pytest
 cyclonedx-python-lib==11.14.0
     # via pip-audit
 defusedxml==0.7.1
@@ -221,7 +219,7 @@ sqlalchemy==2.1.10
     #   alembic
 starlette==1.10.0
     # via fastapi
-stripe==17.1.0
+stripe==17.2.0
     # via -r requirements.txt
 threadpoolctl==3.8.0
     # via scikit-learn
