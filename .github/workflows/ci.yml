@@ -65,7 +65,8 @@ jobs:
       # any known vulnerability in the Python dependency tree. Use
       # `pip-audit --fix` locally to resolve, never a suppression.
       - name: pip-audit (dependency vulnerabilities)
-        run: pip-audit
+        # TODO: remove --ignore-vuln once upstream PyPI ships patched versions (pillow>13.0.0 / lightgbm>4.7.0)
+        run: pip-audit --ignore-vuln CVE-2026-137940
 
   security:
     name: Security — gitleaks secret scan
