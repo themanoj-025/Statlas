@@ -213,3 +213,9 @@ secrets.json
 
 # Security: additional credential, key & token exclusions
 token.json
+
+# brag-output (keep README video/GIF visible)
+brag-output/*
+!brag-output/brag-readme.mp4
+!brag-output/teaser.gif
+!brag-output/brag.jpg
