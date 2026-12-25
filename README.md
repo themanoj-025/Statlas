@@ -117,6 +117,8 @@ flowchart TD
     DB --> CLI
 ```
 
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
+
 ---
 
 ## Methodology and Analytics
