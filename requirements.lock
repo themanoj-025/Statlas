@@ -201,7 +201,7 @@ requests==2.34.2
     #   stripe
 rich==15.0.0
     # via pip-audit
-ruff==0.17.7
+ruff==0.17.8
     # via -r requirements.txt
 scikit-learn==1.10.0
     # via -r requirements.txt
