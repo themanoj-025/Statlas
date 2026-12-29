@@ -1,3 +1,0 @@
-Statlas: A transparent, self-hostable football analytics and scouting platform that ingests raw per-90 metrics, computes percentile rankings and composite Stat
-
-https://github.com/themanoj-025/Statlas
