@@ -44,7 +44,7 @@ docstring-parser==0.18.0
     # via anthropic
 email-validator==2.4.0
     # via -r requirements.txt
-fastapi==0.168.1
+fastapi==0.168.4
     # via -r requirements.txt
 filelock==4.6.1
     # via cachecontrol
