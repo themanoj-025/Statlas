@@ -7,13 +7,13 @@
 #   no build tooling. There is no web/public dir (nothing to copy for it).
 
 # --- deps -------------------------------------------------------------------
-FROM node:22-alpine AS deps
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # --- builder ----------------------------------------------------------------
-FROM node:22-alpine AS builder
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS builder
 WORKDIR /app
 ARG NEXT_PUBLIC_STATLAS_API_URL
 ENV NEXT_PUBLIC_STATLAS_API_URL=$NEXT_PUBLIC_STATLAS_API_URL
@@ -22,7 +22,7 @@ COPY . .
 RUN npm run build
 
 # --- runner -----------------------------------------------------------------
-FROM node:22-alpine AS runner
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
